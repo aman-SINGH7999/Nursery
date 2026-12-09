@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function DescriptionUI() {
   return (
     <div className="space-y-3">

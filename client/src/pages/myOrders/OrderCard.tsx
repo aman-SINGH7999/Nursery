@@ -1,7 +1,7 @@
-import React from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CheckCircle, Truck } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export default function OrderCard({
   status = "in-transit", // in-transit | delivered
@@ -16,6 +16,7 @@ export default function OrderCard({
     "/house-plant.jpg",
   ],
 }) {
+  const navigate = useNavigate();
   const isDelivered = status === "delivered";
 
   return (
@@ -97,14 +98,23 @@ export default function OrderCard({
 
         {/* Buttons */}
         <div className="flex gap-2 justify-start md:justify-end flex-wrap">
-          <Button variant="outline">View Details</Button>
+          <Button variant="outline" onClick={() => navigate("/track-orders")}>
+            View Details
+          </Button>
 
           {isDelivered ? (
-            <Button variant="outline" className="gap-1">
+            <Button
+              variant="outline"
+              className="gap-1"
+              onClick={() => navigate("/shop")}
+            >
               Buy Again
             </Button>
           ) : (
-            <Button className="bg-green-500 hover:bg-green-600 gap-1">
+            <Button
+              onClick={() => navigate("/track-orders")}
+              className="bg-green-500 hover:bg-green-600 gap-1"
+            >
               <Truck size={16} />
               Track Order
             </Button>

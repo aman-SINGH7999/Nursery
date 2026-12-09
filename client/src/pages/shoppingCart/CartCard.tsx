@@ -2,7 +2,6 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { RiDeleteBin6Line } from "react-icons/ri";
 import { IoMdAdd, IoMdRemove } from "react-icons/io";
-import React from 'react'
 
 export default function CartCard() {
   return (

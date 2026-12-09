@@ -1,9 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ArrowRight, CloudSun, Cloudy, Droplets, Leaf, Package, ShoppingCart, Sprout, Sun, Van } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function Home() {
+  const navigate = useNavigate();
+
   return (
     <div className="">
 
@@ -23,8 +25,17 @@ export default function Home() {
           </p>
 
           <div className="flex gap-4">
-            <Button>Shop Plants</Button>
-            <Button variant="outline">Explore Categories</Button>
+            <Button onClick={() => navigate("/shop")}>Shop Plants</Button>
+            <Button
+              variant="outline"
+              onClick={() =>
+                document
+                  .getElementById("home-categories")
+                  ?.scrollIntoView({ behavior: "smooth" })
+              }
+            >
+              Explore Categories
+            </Button>
           </div>
         </div>
 
@@ -89,7 +100,7 @@ export default function Home() {
       </div>
 
       {/* Categories */}
-      <div className="mx-auto max-w-7xl px-4 py-12">
+      <div id="home-categories" className="mx-auto max-w-7xl px-4 py-12">
         
     
         <div className="mb-10">
@@ -109,7 +120,11 @@ export default function Home() {
             { title: "Seeds", img: "/flower-2.jpg" },
             { title: "Pots", img: "/flower-1.jpg" },
           ].map((cat) => (
-            <div key={cat.title} className="text-center group cursor-pointer">
+            <div
+              key={cat.title}
+              onClick={() => navigate(`/shop?search=${encodeURIComponent(cat.title)}`)}
+              className="text-center group cursor-pointer"
+            >
               <Card className="overflow-hidden rounded-2xl border shadow-sm transition-all duration-300 group-hover:shadow-lg aspect-square">
                 <img
                   src={cat.img}
@@ -135,7 +150,7 @@ export default function Home() {
             <h2 className="text-3xl font-bold">
               Best Selling Plants
             </h2>
-            <Link to="#" className="flex text-blue-600 text-sm font-semibold justify-center items-center">
+            <Link to="/shop" className="flex text-blue-600 text-sm font-semibold justify-center items-center">
               <span>View All </span>
               <ArrowRight size={16} />
             </Link>
@@ -183,7 +198,8 @@ export default function Home() {
             ].map((data) => (
               <Card
                 key={data.id}
-                className="flex gap-4 p-4 rounded-2xl shadow-sm hover:shadow-md transition group"
+                onClick={() => navigate("/product-detail")}
+                className="flex gap-4 p-4 rounded-2xl shadow-sm hover:shadow-md transition group cursor-pointer"
               >
                 
                 {/* Image */}
@@ -219,7 +235,13 @@ export default function Home() {
                     </p>
                   </div>
 
-                  <Button className="mt-4 w-full bg-blue-100 text-blue-600 font-bold hover:bg-blue-600 hover:text-white p-1">
+                  <Button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate("/shopping-cart");
+                    }}
+                    className="mt-4 w-full bg-blue-100 text-blue-600 font-bold hover:bg-blue-600 hover:text-white p-1"
+                  >
                     <ShoppingCart className="mr-2" size={16} />
                     Add to Cart
                   </Button>

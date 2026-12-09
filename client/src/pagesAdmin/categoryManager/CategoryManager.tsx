@@ -176,11 +176,15 @@ export default function CategoryList() {
       setDeleting(true);
 
       if (inactiveIds.length === 0 && permanentDelete) {
-        await axios.delete(`${DELETE_CATEGORY}/${permanentDelete}`);
-      } else {
-        await axios.post(BULK_INACTIVE_CATEGORIES, {
-          ids: inactiveIds,
+        await axios.delete(`${DELETE_CATEGORY}/${permanentDelete}`, {
+          withCredentials: true,
         });
+      } else {
+        await axios.post(
+          BULK_INACTIVE_CATEGORIES,
+          { ids: inactiveIds },
+          { withCredentials: true }
+        );
       }
 
       setCategoriesData(prev =>
@@ -189,6 +193,7 @@ export default function CategoryList() {
       setSelectedIds([]);
       setConfirmOpen(false);
       setInactiveIds([]);
+      setPermanentDelete(null);
     } catch (error) {
       console.log("Delete error:", error);
     } finally {
@@ -200,8 +205,7 @@ export default function CategoryList() {
     <>
       <PageBreadcrumb
         items={[
-          { label: "Dashboard", href: "/" },
-          { label: "Products", href: "/admin/products" },
+          { label: "Dashboard", href: "/admin" },
           { label: "Categories" },
         ]}
       />

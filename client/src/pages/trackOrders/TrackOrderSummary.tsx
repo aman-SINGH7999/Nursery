@@ -2,8 +2,11 @@ import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Lock } from "lucide-react"
+import { useNavigate } from "react-router-dom"
 
 export default function TrackOrderSummary() {
+  const navigate = useNavigate()
+
   return (
     <Card className="md:max-w-md w-full rounded-xl shadow-sm border p-5 space-y-5">
       <h2 className="text-xl font-semibold">Order Summary</h2>
@@ -74,7 +77,11 @@ export default function TrackOrderSummary() {
       </div>
 
       {/* BUTTON */}
-      <Button variant={'outline'} className="w-full h-12 text-base rounded-lg border-green-100">
+      <Button
+        onClick={() => navigate("/shop")}
+        variant={'outline'}
+        className="w-full h-12 text-base rounded-lg border-green-100"
+      >
         Continue Shopping
       </Button>
 

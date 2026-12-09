@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import ChangePassword from "./ChangePassword";
 import OtpBox from "./OtpBox";
 import { useAlert } from "@/context/alert-context";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useCatchError } from "@/hooks/useCatchError";
 import { useAppDispatch } from "@/redux/store/hooks";
 import { loginSuccess } from "@/redux/reducers/auth.reducers";
@@ -23,6 +23,7 @@ export default function LoginUI() {
   const { showAlert } = useAlert();
   const handleError = useCatchError();
   const navigate = useNavigate();
+  const location = useLocation();
   const dispatch = useAppDispatch();
   const [data, setData] = useState({
     email: "",
@@ -47,7 +48,15 @@ export default function LoginUI() {
         type: "success",
         title: "Login Successfully.", 
       });
-      navigate('/');
+      const redirectTo = (location.state as { from?: string } | null)?.from;
+      const role = res.data?.data?.role;
+      if (redirectTo) {
+        navigate(redirectTo, { replace: true });
+      } else if (role === "admin" || role === "master_admin") {
+        navigate("/admin", { replace: true });
+      } else {
+        navigate("/", { replace: true });
+      }
       
       
     } catch (error: unknown) {

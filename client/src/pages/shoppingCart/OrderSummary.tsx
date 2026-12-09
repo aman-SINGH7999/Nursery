@@ -1,10 +1,12 @@
-import React from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ShieldCheck, Truck, Leaf } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export default function OrderSummary() {
+  const navigate = useNavigate();
+
   return (
     <Card className="p-6 rounded-2xl shadow-md bg-white w-full mx-auto">
       <h2 className="text-xl font-bold">Order Summary</h2>
@@ -57,7 +59,10 @@ export default function OrderSummary() {
       <p className="text-[10px] text-gray-500 text-right">USD</p>
 
       {/* Checkout Button */}
-      <Button className="w-full h-12 text-white font-semibold text-md mt-4 bg-green-500 hover:bg-green-600">
+      <Button
+        onClick={() => navigate("/checkout")}
+        className="w-full h-12 text-white font-semibold text-md mt-4 bg-green-500 hover:bg-green-600"
+      >
         Proceed to Checkout →
       </Button>
 

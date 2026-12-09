@@ -1,4 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Link } from "react-router-dom";
 import LoginUI from "./LoginUI";
 import RegisterUI from "./RegisterUI";
 
@@ -7,13 +8,13 @@ export default function Login() {
     <div className="flex h-screen">
       <div className="md:max-w-lg w-full flex justify-center min-h-[100vh] py-5 overflow-y-auto no-scrollbar">
         <div className="mx-auto max-w-sm sm:p-0 px-5">
-          <div className="h-32 w-auto">
+          <Link to="/" className="block h-32 w-auto">
             <img
               src="/name-logo.png"
               alt="logo"
               className="h-full w-auto object-contain"
             />
-          </div>
+          </Link>
           <div className="space-y-2 py-5">
             <div className="text-4xl font-extrabold">Grow your world</div>
             <div className="text-green-700">

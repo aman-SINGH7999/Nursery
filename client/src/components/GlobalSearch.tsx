@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Search } from "lucide-react";
 
 interface GlobalSearchProps {
@@ -16,16 +16,22 @@ export default function GlobalSearch({
   debounceMs = 400,
   className = "",
 }: GlobalSearchProps) {
-
   const [search, setSearch] = useState(value);
+  const onChangeRef = useRef(onChange);
+
+  useEffect(() => {
+    onChangeRef.current = onChange;
+  }, [onChange]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      onChange(search);
+      if (search !== value) {
+        onChangeRef.current(search);
+      }
     }, debounceMs);
 
-    return () => clearTimeout(timer); // cleanup previous timer
-  }, [search, onChange, debounceMs]);
+    return () => clearTimeout(timer);
+  }, [search, value, debounceMs]);
 
   return (
     <div className={`flex items-center w-full max-w-md border rounded-lg overflow-hidden bg-white shadow-sm ${className}`}>

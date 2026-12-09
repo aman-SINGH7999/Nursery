@@ -1,6 +1,5 @@
 import PageBreadcrumb from '@/components/PageBreadcrumb'
 import { Slider } from '@/components/ui/slider'
-import React from 'react'
 import CheckoutOrderSummary from './CheckoutOrderSummary'
 import { TfiHeadphoneAlt } from "react-icons/tfi";
 import { Card } from '@/components/ui/card';
@@ -14,7 +13,7 @@ export default function Checkout() {
       <PageBreadcrumb
         items={[
           { label: "Home", href: "/" },
-          { label: "Account", href: "/account" },
+          { label: "Shopping Cart", href: "/shopping-cart" },
           { label: "Checkout" },
         ]}
       />

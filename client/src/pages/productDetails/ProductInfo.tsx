@@ -1,4 +1,3 @@
-import React from 'react'
 import { Button } from "@/components/ui/button"
 import { LiaStarSolid } from "react-icons/lia";
 import { LiaStarHalfAltSolid } from "react-icons/lia";
@@ -6,8 +5,11 @@ import { LiaStar } from "react-icons/lia";
 import { TbTruckDelivery } from "react-icons/tb";
 import { IoMdAdd } from "react-icons/io";
 import { IoMdRemove } from "react-icons/io";
+import { useNavigate } from "react-router-dom";
 
 export default function ProductInfo() {
+  const navigate = useNavigate();
+
   return (
     <div className="space-y-6">
       {/* TITLE + REVIEWS */}
@@ -72,8 +74,16 @@ export default function ProductInfo() {
 
       {/* BUTTONS */}
       <div className="flex gap-4">
-        <Button className="w-1/2 h-12 text-lg bg-black hover:bg-black/85">Add To Cart</Button>
-        <Button className="w-1/2 h-12 text-lg bg-green-500 hover:bg-green-600">
+        <Button
+          onClick={() => navigate("/shopping-cart")}
+          className="w-1/2 h-12 text-lg bg-black hover:bg-black/85"
+        >
+          Add To Cart
+        </Button>
+        <Button
+          onClick={() => navigate("/checkout")}
+          className="w-1/2 h-12 text-lg bg-green-500 hover:bg-green-600"
+        >
           Buy Now
         </Button>
       </div>

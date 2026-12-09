@@ -1,12 +1,17 @@
-import React from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ShoppingCart, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useNavigate } from "react-router-dom";
 
 export default function WishlistCard() {
+  const navigate = useNavigate();
+
   return (
-    <Card className="flex flex-col group overflow-hidden hover:border-green-300 transition-all duration-300">
+    <Card
+      onClick={() => navigate("/product-detail")}
+      className="flex flex-col group overflow-hidden hover:border-green-300 transition-all duration-300 cursor-pointer"
+    >
       {/* IMAGE */}
       <div className="relative">
         <img
@@ -19,7 +24,10 @@ export default function WishlistCard() {
         <Badge className="absolute top-2 left-2">IN WISHLIST</Badge>
 
         {/* Remove Button */}
-        <Button className="absolute top-2 right-2 w-7 h-7 invisible group-hover:visible bg-white/30 hover:bg-white/60 rounded-full hover:text-red-600">
+        <Button
+          onClick={(e) => e.stopPropagation()}
+          className="absolute top-2 right-2 w-7 h-7 invisible group-hover:visible bg-white/30 hover:bg-white/60 rounded-full hover:text-red-600"
+        >
           <Trash2 size={16} />
         </Button>
       </div>
@@ -37,7 +45,15 @@ export default function WishlistCard() {
             <div className="text-base font-semibold">$45.00</div>
           </div>
 
-          <Button variant="outline" className="hover:bg-green-500" size={"sm"}>
+          <Button
+            variant="outline"
+            className="hover:bg-green-500"
+            size={"sm"}
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate("/shopping-cart");
+            }}
+          >
             <ShoppingCart size={18} />
           </Button>
         </div>

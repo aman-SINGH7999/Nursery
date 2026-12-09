@@ -1,6 +1,5 @@
 import PageBreadcrumb from '@/components/PageBreadcrumb'
 import { Slider } from '@/components/ui/slider'
-import React from 'react'
 import { TfiHeadphoneAlt } from "react-icons/tfi";
 import { Card } from '@/components/ui/card';
 import { LuTruck } from "react-icons/lu";
@@ -18,7 +17,7 @@ export default function TrackOrders() {
       <PageBreadcrumb
         items={[
           { label: "Home", href: "/" },
-          { label: "Account", href: "/account" },
+          { label: "My Orders", href: "/my-orders" },
           { label: "Track Orders" },
         ]}
       />

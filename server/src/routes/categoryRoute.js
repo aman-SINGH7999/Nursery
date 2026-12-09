@@ -9,16 +9,17 @@ import {
   getActiveCategories,
 } from '../controllers/categoryController.js'
 import upload from '../middleware/upload.js';
+import { authorizeRoles, protect } from '../middleware/authMiddleware.js';
 
 
 const categoryRoute = express.Router();
 
-categoryRoute.post('/create', upload.single("image"), createCategory);
+categoryRoute.post('/create', protect, authorizeRoles("admin", "master_admin"), upload.single("image"), createCategory);
 categoryRoute.get('/get-all', getAllCategories);
 categoryRoute.get('/get/:id', getCategoryById);
-categoryRoute.post('/update/:id', upload.single("image"), updateCategory);
-categoryRoute.delete('/delete/:id', deleteCategory);
-categoryRoute.post('/bulk-inactive', bulkInactiveCategories);
+categoryRoute.post('/update/:id', protect, authorizeRoles("admin", "master_admin"), upload.single("image"), updateCategory);
+categoryRoute.delete('/delete/:id', protect, authorizeRoles("admin", "master_admin"), deleteCategory);
+categoryRoute.post('/bulk-inactive', protect, authorizeRoles("admin", "master_admin"), bulkInactiveCategories);
 categoryRoute.get('/get-active', getActiveCategories);
 
 export default categoryRoute;

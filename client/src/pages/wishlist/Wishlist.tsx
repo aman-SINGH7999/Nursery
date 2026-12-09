@@ -8,7 +8,7 @@ export default function Wishlist() {
       <PageBreadcrumb
         items={[
           { label: "Home", href: "/" },
-          { label: "Account", href: "/account" },
+          { label: "Profile", href: "/profile" },
           { label: "Wishlist" },
         ]}
       />

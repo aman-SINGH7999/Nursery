@@ -130,9 +130,9 @@ export default function AddNewCategory() {
     <>
       <PageBreadcrumb
         items={[
-          { label: "Dashboard", href: "/" },
+          { label: "Dashboard", href: "/admin" },
           { label: "Categories", href: "/admin/categories" },
-          { label: "Add New" },
+          { label: id ? "Update" : "Add New" },
         ]}
       />
 

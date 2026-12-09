@@ -1,7 +1,7 @@
 import GlobalSelect from '@/components/GlobalSelect'
 import PageBreadcrumb from '@/components/PageBreadcrumb'
 import { Button } from '@/components/ui/button';
-import React, { useState } from 'react'
+import { useState } from 'react'
 import OrderCard from './OrderCard';
 
 export default function MyOrders() {
